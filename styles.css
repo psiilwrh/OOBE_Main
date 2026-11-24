@@ -184,6 +184,7 @@ em.warm { font-style: italic; font-weight: 400; color: var(--orange); }
 .console-foot { padding: 10px 16px; border-top: 1px solid var(--panel-line); font-family: var(--font-mono); font-size: 10px; color: var(--muted); letter-spacing: .04em; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
 /* topology svg */
+.topo-wrap { padding: 12px 10px 4px; }
 .topo { display: block; width: 100%; height: auto; }
 .topo .link-line { stroke: var(--line); stroke-width: 1.5; fill: none; }
 .topo .link-line.hot { stroke: var(--sky); stroke-dasharray: 4 5; animation: dash 1.6s linear infinite; }
@@ -473,7 +474,7 @@ form.intake { background: var(--paper-raised); border: 1px solid var(--line); bo
 .f2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .field { display: grid; gap: 8px; min-width: 0; }
 .field label, .field legend { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 0; }
-.field input, .field textarea, .field select { font: inherit; font-size: 15px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 13px 14px; width: 100%; }
+.field input, .field textarea, .field select { font: inherit; font-size: 16px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 13px 14px; width: 100%; }
 .field input:focus, .field textarea:focus { outline: 2px solid var(--blue); outline-offset: 0; border-color: transparent; }
 .field textarea { min-height: 130px; resize: vertical; }
 fieldset.field { border: 0; margin: 0; padding: 0; }
@@ -540,6 +541,29 @@ canvas.tilefield { display: block; width: 100%; aspect-ratio: 1 / 1; border-radi
   .flow .down { margin-left: 12px; }
   .docstack { padding-left: 8px; }
 }
+/* ===== TABLET (iPad portrait and small laptops in one column) ===== */
+@media (min-width: 641px) and (max-width: 1020px) {
+  .hero-grid { padding-block: 56px 56px; gap: 44px; }
+  canvas.tilefield { aspect-ratio: 2 / 1; }
+  .hero-proof { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .section-head { gap: 20px; }
+}
+
+/* ===== PHONE ===== */
+@media (max-width: 640px) {
+  canvas.tilefield { aspect-ratio: 5 / 4; }
+  .tile-caption { font-size: 11px; }
+  /* the environment map keeps a readable size and scrolls sideways */
+  .topo-wrap { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .topo { min-width: 540px; }
+  .topo-wrap:focus-visible { outline-offset: -2px; }
+  /* full width buttons are easier to tap */
+  .btns .btn { flex: 1 1 100%; justify-content: center; }
+  .label, .eyebrow-live { font-size: 11px; }
+  .console-head, .console-foot, .hero-proof .t { font-size: 11px; }
+  .chip { font-size: 10.5px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }

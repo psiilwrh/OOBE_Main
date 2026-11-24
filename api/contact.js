@@ -12,7 +12,8 @@
  *   TURNSTILE_HOSTNAMES   optional. Comma separated hostnames a token may come from
  *                    (default "oobe.ca,www.oobe.ca"). Never list localhost in Production.
  *
- * Spam protection, in order: per-address rate limit, honeypot field, Turnstile token check.
+ * Checks, in order: JSON only, same-site Origin, per-address rate limit, honeypot field,
+ * Turnstile token, field validation. One-line fields lose line breaks; the email body is escaped.
  */
 
 // Rate limit: at most RATE_MAX requests per address in RATE_WINDOW_MS. Kept in memory, so it is
@@ -76,12 +77,32 @@ async function verifyTurnstile(secret, token, ip) {
 }
 
 const MAX = { name: 120, company: 160, email: 200, phone: 40, message: 5000, interest: 400 };
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+// Plain addresses only: no spaces, commas, quotes or angle brackets, so the value can only ever
+// name one mailbox when it is used as the reply-to address.
+const EMAIL_RE = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
+const MAX_INTERESTS = 12;
+// Browsers send Origin on POST. A request from another website is refused; a request without
+// Origin (curl, server to server) still has to pass Turnstile.
+function originAllowed(req) {
+  const origin = (req.headers || {}).origin;
+  if (!origin) return true;
+  let host = '';
+  try { host = new URL(origin).hostname.toLowerCase(); } catch (e) { return false; }
+  const allowed = (process.env.TURNSTILE_HOSTNAMES || 'oobe.ca,www.oobe.ca')
+    .split(',').map((h) => h.trim().toLowerCase()).filter(Boolean);
+  return allowed.includes(host) || host.endsWith('.vercel.app');
+}
 
 function clean(value, max) {
   if (typeof value !== 'string') return '';
   // strip control characters (keeps line breaks and tabs) and trim
   return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, max);
+}
+
+// One-line fields (name, company, email, phone, interests) also lose line breaks, so they cannot
+// add lines to the email subject or headers.
+function cleanLine(value, max) {
+  return clean(value, max * 2).replace(/[\r\n\t\u2028\u2029]+/g, ' ').replace(/ {2,}/g, ' ').trim().slice(0, max);
 }
 
 function escapeHtml(s) {
@@ -104,6 +125,12 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ ok: false, error: 'method_not_allowed' });
   }
 
+  const ctype = String((req.headers || {})['content-type'] || '').toLowerCase();
+  if (!ctype.startsWith('application/json')) {
+    return res.status(415).json({ ok: false, error: 'unsupported_media_type' });
+  }
+  if (!originAllowed(req)) return res.status(403).json({ ok: false, error: 'forbidden' });
+
   const ip = clientIp(req);
   if (rateLimited(ip)) {
     res.setHeader('Retry-After', String(RATE_WINDOW_MS / 1000));
@@ -125,14 +152,15 @@ module.exports = async function handler(req, res) {
     return res.status(403).json({ ok: false, error: 'verification_failed' });
   }
 
-  const interests = Array.isArray(body.interest) ? body.interest : body.interest ? [body.interest] : [];
+  const interests = (Array.isArray(body.interest) ? body.interest : body.interest ? [body.interest] : [])
+    .filter((i) => typeof i === 'string').slice(0, MAX_INTERESTS);
   const data = {
-    name: clean(body.name, MAX.name),
-    company: clean(body.company, MAX.company),
-    email: clean(body.email, MAX.email),
-    phone: clean(body.phone, MAX.phone),
+    name: cleanLine(body.name, MAX.name),
+    company: cleanLine(body.company, MAX.company),
+    email: cleanLine(body.email, MAX.email),
+    phone: cleanLine(body.phone, MAX.phone),
     message: clean(body.message, MAX.message),
-    interest: clean(interests.filter((i) => typeof i === 'string').join(', '), MAX.interest),
+    interest: cleanLine(interests.join(', '), MAX.interest),
   };
 
   const missing = [];

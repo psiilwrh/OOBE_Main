@@ -1,0 +1,4 @@
+# Repository files that are not part of the website. Vercel does not upload these.
+README.md
+scripts/
+*.md

@@ -98,6 +98,9 @@
     }
 
     function layout() {
+      // let the stylesheet's aspect ratio decide the height again (it differs on phone, tablet and
+      // desktop, and the device may just have rotated)
+      canvas.style.height = '';
       var rect = canvas.getBoundingClientRect();
       var w = Math.max(240, rect.width);
       cols = parseInt(canvas.getAttribute('data-cols') || '6', 10);
@@ -283,6 +286,12 @@
     el.innerHTML = out + '</svg>';
   });
 
+  /* environment map: on phones it scrolls sideways at a readable size; start on the core */
+  document.querySelectorAll('.topo-wrap').forEach(function (w) {
+    var centre = function () { if (w.scrollWidth > w.clientWidth) w.scrollLeft = (w.scrollWidth - w.clientWidth) / 2; };
+    centre(); window.addEventListener('resize', centre);
+  });
+
   /* ---------- nav ---------- */
   var nav = document.querySelector('.nav');
   if (nav) {
@@ -370,9 +379,15 @@
     var v = function (n) { var el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ''; };
     var picks = Array.prototype.map.call(form.querySelectorAll('input[name="interest"]:checked'), function (i) { return i.value; });
 
-    var show = function (html, kind) {
+    // parts: plain strings and {href, text} links, added as text nodes so nothing typed in the
+    // form can turn into markup
+    var show = function (parts, kind) {
       if (!note) return;
-      note.innerHTML = html;
+      note.textContent = '';
+      (Array.isArray(parts) ? parts : [parts]).forEach(function (p) {
+        if (typeof p === 'string') { note.appendChild(document.createTextNode(p)); return; }
+        var a = document.createElement('a'); a.href = p.href; a.textContent = p.text; note.appendChild(a);
+      });
       note.className = 'form-note' + (kind ? ' ' + kind : '');
       note.hidden = false; note.focus();
     };
@@ -393,13 +408,18 @@
     var resetCheck = function () { try { if (tsId !== null && window.turnstile) window.turnstile.reset(tsId); } catch (err) {} };
 
     var payload = { name: v('name'), company: v('company'), email: v('email'), phone: v('phone'), message: v('message'), interest: picks, website: v('website'), 'cf-turnstile-response': token };
-    var label = btn ? btn.innerHTML : '';
+    var label = btn ? btn.cloneNode(true).childNodes : null;
     if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
 
-    var restore = function () { if (btn) { btn.disabled = false; btn.innerHTML = label; } };
+    var restore = function () {
+      if (!btn) return;
+      btn.disabled = false; btn.textContent = '';
+      Array.prototype.forEach.call(label, function (n) { btn.appendChild(n.cloneNode(true)); });
+    };
     var fail = function () {
       restore(); resetCheck();
-      show('We couldn’t send your message just now. Please <a href="' + mailtoHref() + '">send it by email instead</a>, write to <a href="mailto:' + to + '">' + to + '</a> or call <a href="tel:+16478252552">+1 (647) 825-2552</a>.', 'error');
+      show(['We couldn’t send your message just now. Please ', { href: mailtoHref(), text: 'send it by email instead' },
+        ', write to ', { href: 'mailto:' + to, text: to }, ' or call ', { href: 'tel:+16478252552', text: '+1 (647) 825-2552' }, '.'], 'error');
     };
 
     fetch(form.getAttribute('action') || '/api/contact', {
@@ -413,7 +433,7 @@
       if (!data || !data.ok) throw new Error('not ok');
       form.reset();
       restore(); resetCheck();
-      show('Thank you, ' + (payload.name.split(' ')[0] || 'we got it').replace(/[<>&]/g, '') + '. Your message is with our team and we’ll be in touch shortly to set up your consultation.', 'success');
+      show('Thank you, ' + (payload.name.split(' ')[0] || 'we got it') + '. Your message is with our team and we’ll be in touch shortly to set up your consultation.', 'success');
     }).catch(fail);
   });
 
