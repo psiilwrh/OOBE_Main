@@ -1,0 +1,33 @@
+#!/bin/bash
+# Copy the public website files from this repository into a cPanel web folder.
+#   bash scripts/deploy-cpanel.sh /home/<user>/public_html
+# Used by .cpanel.yml (cPanel > Git Version Control > Deploy) and to build the upload zip.
+# Only website files are copied: no README, scripts, Vercel files or config samples.
+# cPanel's own PHP version block in the existing .htaccess is kept.
+set -euo pipefail
+SRC="$(cd "$(dirname "$0")/.." && pwd)"
+DEST="${1:?usage: deploy-cpanel.sh <public_html folder>}"
+
+mkdir -p "$DEST/api" "$DEST/images" "$DEST/.well-known"
+
+# keep the "php -- BEGIN cPanel-generated handler" block that MultiPHP Manager writes
+HANDLER=""
+if [ -f "$DEST/.htaccess" ]; then
+  HANDLER="$(sed -n '/# php -- BEGIN cPanel-generated handler/,/# php -- END cPanel-generated handler/p' "$DEST/.htaccess")"
+fi
+
+cd "$SRC"
+cp -f ./*.html styles.css site.js robots.txt sitemap.xml llms.txt site.webmanifest \
+      favicon.ico favicon.svg apple-touch-icon.png logo.svg "$DEST/"
+cp -f images/* "$DEST/images/"
+cp -f .well-known/security.txt "$DEST/.well-known/"
+cp -f api/contact.php "$DEST/api/"
+
+cp -f .htaccess "$DEST/.htaccess"
+if [ -n "$HANDLER" ]; then
+  printf '\n%s\n' "$HANDLER" >> "$DEST/.htaccess"
+fi
+
+find "$DEST" -type d -exec chmod 755 {} +
+find "$DEST" -type f -exec chmod 644 {} +
+echo "Deployed oobe.ca to $DEST"

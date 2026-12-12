@@ -2,3 +2,7 @@
 README.md
 scripts/
 *.md
+# cPanel version (Apache and PHP). Vercel would serve these as plain downloads.
+*.php
+.htaccess
+.cpanel.yml

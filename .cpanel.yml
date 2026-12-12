@@ -1,0 +1,7 @@
+---
+# cPanel > Git Version Control > Manage > Pull or Deploy > "Deploy HEAD Commit"
+# copies the website into public_html. See README "Hosting on cPanel".
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/public_html
+    - /bin/bash scripts/deploy-cpanel.sh $DEPLOYPATH
