@@ -51,14 +51,36 @@ function log_line(string $msg): void
     error_log('contact: ' . $msg);
 }
 
+// Finds oobe-config.php outside the web folder. Returns [settings, path or '', problem or ''].
 function load_config(): array
 {
-    $path = getenv('OOBE_CONFIG') ?: dirname(__DIR__, 2) . '/oobe-config.php';
-    if (!is_file($path)) {
-        return [];
+    $home = getenv('HOME') ?: (function_exists('posix_getpwuid') && function_exists('posix_geteuid') ? (posix_getpwuid(posix_geteuid())['dir'] ?? '') : '');
+    $docRoot = rtrim((string) ($_SERVER['DOCUMENT_ROOT'] ?? ''), '/');
+    $candidates = array_values(array_unique(array_filter([
+        getenv('OOBE_CONFIG') ?: '',
+        dirname(__DIR__, 2) . '/oobe-config.php',            // /home/<user>/oobe-config.php when the site is in public_html
+        $docRoot !== '' ? dirname($docRoot) . '/oobe-config.php' : '',
+        $home !== '' ? rtrim($home, '/') . '/oobe-config.php' : '',
+    ])));
+    foreach ($candidates as $path) {
+        if (!@is_file($path)) {
+            continue;
+        }
+        if (!@is_readable($path)) {
+            return [[], $path, 'config_unreadable'];
+        }
+        // a file that does not start with <?php would be printed to the visitor by require: refuse it
+        $head = (string) @file_get_contents($path, false, null, 0, 64);
+        if (!preg_match('/^\s*<\?php\b/', ltrim($head, "\xEF\xBB\xBF"))) {
+            return [[], $path, 'config_invalid'];
+        }
+        ob_start();
+        $cfg = require $path;
+        ob_end_clean();
+        return is_array($cfg) ? [$cfg, $path, ''] : [[], $path, 'config_invalid'];
     }
-    $cfg = require $path;
-    return is_array($cfg) ? $cfg : [];
+    log_line('oobe-config.php not found. Looked in: ' . implode(', ', $candidates));
+    return [[], '', 'config_not_found'];
 }
 
 function ip_in_cidr(string $ip, string $cidr): bool
@@ -260,7 +282,7 @@ if (!str_starts_with($ctype, 'application/json')) {
     respond(415, ['ok' => false, 'error' => 'unsupported_media_type']);
 }
 
-$cfg = load_config();
+[$cfg, $cfgPath, $cfgProblem] = load_config();
 if (!origin_allowed($cfg)) {
     respond(403, ['ok' => false, 'error' => 'forbidden']);
 }
@@ -289,10 +311,18 @@ if (clean($body['website'] ?? '', 200) !== '') {
     respond(200, ['ok' => true]);
 }
 
-$turnstileSecret = (string) ($cfg['turnstile_secret_key'] ?? '');
+// The reason codes below name the setup problem only (no paths or values), so the owner can see
+// what is missing from the browser.
+if ($cfgProblem !== '') {
+    if ($cfgPath !== '') {
+        log_line($cfgProblem . ': ' . $cfgPath);
+    }
+    respond(503, ['ok' => false, 'error' => 'not_configured', 'reason' => $cfgProblem]);
+}
+$turnstileSecret = trim((string) ($cfg['turnstile_secret_key'] ?? ''));
 if ($turnstileSecret === '') {
-    log_line('turnstile_secret_key is not set in oobe-config.php');
-    respond(503, ['ok' => false, 'error' => 'not_configured']);
+    log_line('turnstile_secret_key is empty in ' . $cfgPath);
+    respond(503, ['ok' => false, 'error' => 'not_configured', 'reason' => 'turnstile_key_missing']);
 }
 if (!verify_turnstile($turnstileSecret, $body['cf-turnstile-response'] ?? null, $ip, $cfg)) {
     respond(403, ['ok' => false, 'error' => 'verification_failed']);
@@ -321,10 +351,10 @@ if ($missing) {
     respond(422, ['ok' => false, 'error' => 'invalid_fields', 'fields' => $missing]);
 }
 
-$apiKey = (string) ($cfg['resend_api_key'] ?? '');
+$apiKey = trim((string) ($cfg['resend_api_key'] ?? ''));
 if ($apiKey === '') {
-    log_line('resend_api_key is not set in oobe-config.php');
-    respond(503, ['ok' => false, 'error' => 'not_configured']);
+    log_line('resend_api_key is empty in ' . $cfgPath);
+    respond(503, ['ok' => false, 'error' => 'not_configured', 'reason' => 'resend_key_missing']);
 }
 $to = (string) ($cfg['contact_to'] ?? 'info@oobe.ca');
 $from = (string) ($cfg['contact_from'] ?? 'OOBE Website <website@oobe.ca>');

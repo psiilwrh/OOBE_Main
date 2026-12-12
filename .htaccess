@@ -9,6 +9,11 @@ AddDefaultCharset utf-8
 AddType application/manifest+json .webmanifest
 AddType text/plain .txt
 
+# PHP error logs never leave the server, even without mod_rewrite
+<FilesMatch "^(error_log|php_errorlog)$">
+  Require all denied
+</FilesMatch>
+
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
@@ -29,6 +34,8 @@ RewriteRule ^ https://www.oobe.ca%{REQUEST_URI} [R=301,L]
 RewriteRule (^|/)\.(?!well-known(/|$)) - [R=404,L]
 RewriteRule ^(scripts|node_modules|dist)(/|$) - [R=404,L]
 RewriteRule \.(md|py|yml|yaml|log|sample|sh|lock|zip|bak|ini)$ - [R=404,L,NC]
+# PHP's own error log, which cPanel writes next to the script (for example api/error_log)
+RewriteRule (^|/)(error_log|php_errorlog|\.user\.ini)$ - [R=404,L,NC]
 RewriteRule ^(vercel\.json|package(-lock)?\.json|api/contact\.js)$ - [R=404,L,NC]
 
 # 3. Contact form endpoint. Only /api/contact runs PHP; other .php addresses are refused.
