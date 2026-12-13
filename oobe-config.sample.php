@@ -2,9 +2,9 @@
 /*
  * Settings for the oobe.ca contact form on cPanel.
  *
- * 1. Copy this file to your home folder, ONE LEVEL ABOVE public_html:
+ * 1. Copy this file to your cPanel home folder:
  *        /home/<cpanel-user>/oobe-config.php
- *    (never inside public_html)
+ *    (never inside public_html or the site's own folder)
  * 2. Fill in the two keys. In cPanel File Manager: right-click > Edit.
  * 3. Set its permissions to 600 (right-click > Change Permissions).
  */
@@ -27,6 +27,6 @@ return [
     // 'test_hostnames' => [],
 
     // Folder for the rate limit counters, outside public_html. Created automatically.
-    // Default: /home/<cpanel-user>/oobe-data
+    // Default: /home/<cpanel-user>/oobe-data (your home folder)
     // 'data_dir' => '/home/<cpanel-user>/oobe-data',
 ];

@@ -51,16 +51,26 @@ function log_line(string $msg): void
     error_log('contact: ' . $msg);
 }
 
+// The cPanel account's home folder (/home/<user>), or '' when it cannot be found.
+function home_dir(): string
+{
+    $home = getenv('HOME') ?: '';
+    if ($home === '' && function_exists('posix_getpwuid') && function_exists('posix_geteuid')) {
+        $home = (string) (posix_getpwuid(posix_geteuid())['dir'] ?? '');
+    }
+    return rtrim($home, '/');
+}
+
 // Finds oobe-config.php outside the web folder. Returns [settings, path or '', problem or ''].
 function load_config(): array
 {
-    $home = getenv('HOME') ?: (function_exists('posix_getpwuid') && function_exists('posix_geteuid') ? (posix_getpwuid(posix_geteuid())['dir'] ?? '') : '');
+    $home = home_dir();
     $docRoot = rtrim((string) ($_SERVER['DOCUMENT_ROOT'] ?? ''), '/');
     $candidates = array_values(array_unique(array_filter([
         getenv('OOBE_CONFIG') ?: '',
         dirname(__DIR__, 2) . '/oobe-config.php',            // /home/<user>/oobe-config.php when the site is in public_html
         $docRoot !== '' ? dirname($docRoot) . '/oobe-config.php' : '',
-        $home !== '' ? rtrim($home, '/') . '/oobe-config.php' : '',
+        $home !== '' ? $home . '/oobe-config.php' : '',
     ])));
     foreach ($candidates as $path) {
         if (!@is_file($path)) {
@@ -288,7 +298,9 @@ if (!origin_allowed($cfg)) {
 }
 
 $ip = client_ip();
-$dataDir = (string) ($cfg['data_dir'] ?? dirname(__DIR__, 2) . '/oobe-data');
+// rate limit counters live in the home folder, never under a web folder (oobe.ca may itself
+// sit inside public_html/oobe.ca)
+$dataDir = (string) ($cfg['data_dir'] ?? ((home_dir() ?: dirname(__DIR__, 2)) . '/oobe-data'));
 if (rate_limited($ip, rtrim($dataDir, '/') . '/ratelimit')) {
     respond(429, ['ok' => false, 'error' => 'rate_limited'], ['Retry-After' => (string) RATE_WINDOW]);
 }

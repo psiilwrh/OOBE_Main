@@ -47,10 +47,10 @@ The same repository runs on Vercel and on cPanel. On cPanel:
 
 - `.htaccess` does what `vercel.json` does: HTTPS and `www` redirects (aware of Cloudflare's proxy), clean addresses (`/about`), no trailing slash, the 404 page, security headers, image caching, compression. It also hides repository files (README, scripts, Vercel files) and every `.php` address except the contact form.
 - `api/contact.php` is the contact form (same checks as `api/contact.js`). `/api/contact` is rewritten to it.
-- Keys live in `/home/<cpanel-user>/oobe-config.php`, one level above `public_html`. Start from `oobe-config.sample.php`, set permissions to 600. Rate limit counters go to `/home/<cpanel-user>/oobe-data/`.
+- Keys live in `/home/<cpanel-user>/oobe-config.php`, in the home folder, outside every web folder. Start from `oobe-config.sample.php`, set permissions to 600. Rate limit counters go to `/home/<cpanel-user>/oobe-data/`.
 - Behind Cloudflare the visitor address comes from `CF-Connecting-IP`, but only when the request really comes from a Cloudflare address.
 
-Deploy with **cPanel > Git Version Control**: clone `https://github.com/psiilwrh/OOBE_Main.git` (outside `public_html`, for example `/home/<user>/repositories/OOBE_Main`), pick the branch, then Manage > Pull or Deploy > Update from Remote and Deploy HEAD Commit. `.cpanel.yml` runs `scripts/deploy-cpanel.sh`, which copies only the website files into `public_html` and keeps cPanel's own PHP version block in `.htaccess`.
+Deploy with **cPanel > Git Version Control**: clone `https://github.com/psiilwrh/OOBE_Main.git` (outside `public_html`, for example `/home/<user>/repositories/OOBE_Main`), pick the branch, then Manage > Pull or Deploy > Update from Remote and Deploy HEAD Commit. `.cpanel.yml` runs `scripts/deploy-cpanel.sh`, which copies only the website files into oobe.ca's document root (`public_html/oobe.ca`; change `DEPLOYPATH` if that moves) and keeps cPanel's own PHP version block in `.htaccess`.
 
 Without Git, upload the contents of the release zip into `public_html` (turn on "Show Hidden Files" in File Manager so `.htaccess` and `.well-known` are visible).
 

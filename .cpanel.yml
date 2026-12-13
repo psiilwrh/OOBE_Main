@@ -3,5 +3,6 @@
 # copies the website into public_html. See README "Hosting on cPanel".
 deployment:
   tasks:
-    - export DEPLOYPATH=$HOME/public_html
+    # oobe.ca is an addon domain: its document root is public_html/oobe.ca
+    - export DEPLOYPATH=$HOME/public_html/oobe.ca
     - /bin/bash scripts/deploy-cpanel.sh $DEPLOYPATH
