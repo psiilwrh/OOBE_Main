@@ -13,6 +13,14 @@
 - End-user training and cyber awareness: phishing and social engineering, security hygiene, policy and culture
 - Unified communications: Cloud IP Phone (cloud VoIP, hosted PBX), Microsoft Teams Direct Routing, SMS and fax in Teams, AI contact centre, SIP trunking, number porting
 
+## Solutions (by business type)
+Automation and AI for businesses that sell through a cloud-connected POS or sales terminal, with no new hardware. Page: https://www.oobe.ca/solutions
+- Included in every solution: nightly owner summary by text or email, loss watch (unusual voids, after-hours refunds, discounts, no-sale drawer openings), rewards and loyalty, win-back messages with consent (CASL), review requests, bookkeeping sync to QuickBooks or Wave
+- Restaurants and cafés (https://www.oobe.ca/solutions#restaurants-cafes): sold-out items hidden from online ordering, delivery app payouts checked against POS sales, staffing against rush hours, combo and upsell insight
+- Retail and convenience (https://www.oobe.ca/solutions#retail-convenience): low-stock alerts and reorder lists, slow sellers flagged, prices kept in step across locations, shrink by shift
+- Service counters (https://www.oobe.ca/solutions#service-counters): appointment reminders, ready for pickup messages, rebooking nudges, packages and prepaid balances
+- AI: plain-language sales summaries, review replies drafted for approval, AI receptionist on Cloud IP Phone
+
 ## Cloud IP Phone
 Cloud VoIP business phone system hosted in Canada with active-active failover, managed 24/7, AI transcripts and summaries, NG911 included. Per-user plans, monthly or annual:
 - Bronze (Essentials): extensions with voicemail, caller ID and call history, browser admin portal, 24/7 voice operations
@@ -33,6 +41,7 @@ Contact centre, SIP trunking, numbers and analytics are quoted to usage. Include
 ## Pages
 - https://www.oobe.ca/
 - https://www.oobe.ca/services
+- https://www.oobe.ca/solutions
 - https://www.oobe.ca/cloud-ip-phone
 - https://www.oobe.ca/about
 - https://www.oobe.ca/contact
@@ -100,6 +109,29 @@ It brings business calling, messaging, meetings and contact centre onto one clou
 
 **One-time projects or ongoing support?**
 Both. We deliver individual projects such as migrations and deployments, and provide long-term support, monitoring and documentation.
+
+### Solutions
+
+**Which POS systems do you work with?**
+Most cloud-connected POS systems and sales terminals that let approved apps read sales, items and customer data. We confirm your exact system during the free consultation before you commit to anything.
+
+**My type of business is not listed. Can you still help?**
+Very likely. If you sell through a cloud-connected POS or sales terminal, the essentials work for you, and we tailor the rest to how your business runs.
+
+**What if I use an older cash register?**
+Standalone registers that do not connect to the internet cannot share their sales data. We can help you choose and move to a cloud POS, then set up the automations.
+
+**Do I need new hardware?**
+No. Everything connects to your existing POS account in the cloud. Your terminals, printers and card readers stay as they are.
+
+**Can you see my customers' card numbers?**
+No. Card payments stay inside your POS provider's system. We work with sales totals, items and the customer details your customers chose to share, such as a name, phone number or email for rewards.
+
+**Is it legal to text my customers offers?**
+Yes, with their consent. In Canada, anti-spam law (CASL) requires permission before sending commercial messages. We build the opt-in into rewards sign-up and keep a record of it, and every message includes a way to unsubscribe.
+
+**How do we get started?**
+Book a free consultation. We look at your POS and your day-to-day, pick one pilot automation and set it up on your real sales. If it saves you time or money, we add more from there.
 
 ### Cloud IP Phone
 

@@ -439,6 +439,25 @@
     }).catch(fail);
   });
 
+  /* share buttons: share or copy a link to one section (used on /solutions) */
+  document.querySelectorAll('[data-share]').forEach(function (b) {
+    var label = b.textContent;
+    b.addEventListener('click', function () {
+      var url = location.origin + location.pathname + '#' + b.getAttribute('data-share');
+      var done = function (msg) {
+        b.textContent = msg; b.classList.add('done');
+        setTimeout(function () { b.textContent = label; b.classList.remove('done'); }, 2200);
+      };
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+        navigator.share({ title: b.getAttribute('data-title') || document.title, url: url }).catch(function () {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { done('Link copied'); }, function () { prompt('Copy this link', url); });
+      } else {
+        prompt('Copy this link', url);
+      }
+    });
+  });
+
   /* pause SMIL packets for reduced motion */
   if (reduce) document.querySelectorAll('svg').forEach(function (s) { if (s.pauseAnimations) s.pauseAnimations(); });
 })();

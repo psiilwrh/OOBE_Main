@@ -257,6 +257,7 @@ def build():
     pages = {
         "index.html": (SITE + "/", "WebPage", None),
         "services.html": (SITE + "/services", "CollectionPage", "Services"),
+        "solutions.html": (SITE + "/solutions", "CollectionPage", "Solutions"),
         "cloud-ip-phone.html": (SITE + "/cloud-ip-phone", "WebPage", "Cloud IP Phone"),
         "about.html": (SITE + "/about", "AboutPage", "About"),
         "contact.html": (SITE + "/contact", "ContactPage", "Contact"),
@@ -295,7 +296,7 @@ def write_llms_faqs():
     """Keep the FAQ section of llms.txt identical to the FAQs on the pages."""
     sections = []
     for name, label in [("index.html", "General"), ("services.html", "Services"),
-                        ("cloud-ip-phone.html", "Cloud IP Phone"), ("about.html", "About OOBE"),
+                        ("solutions.html", "Solutions"), ("cloud-ip-phone.html", "Cloud IP Phone"), ("about.html", "About OOBE"),
                         ("contact.html", "Working with us")]:
         pairs = faqs(read(name))
         if pairs:
