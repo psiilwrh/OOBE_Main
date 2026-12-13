@@ -230,6 +230,8 @@
     microsoft:[['sq', C.blue], ['sq', C.sky], ['sq', C.navy], ['sq', C.orange]],
     // AI: a gauge fan beside a node
     ai:       [['fan', null, 0], ['dot', C.flame], ['sq', C.navy], ['q', C.light, 270]],
+    // AI automation: a signal enters, turns twice and lands as a finished task
+    automation: [['dot', C.flame], ['q', C.sky, 90], ['q', C.blue, 270], ['ring', C.orange]],
     // Virtualization: one host, many guests
     virtual:  [['sq', C.blue], ['sq', C.sky], ['sq', C.sky], ['sq', C.navy]],
     // Backup: layered copies

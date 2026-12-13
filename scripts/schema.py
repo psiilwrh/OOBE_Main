@@ -45,7 +45,8 @@ SERVICE_TYPES = {
     "it-consulting": "IT consulting",
     "cloud-consulting": "Cloud consulting and cloud migration",
     "microsoft": "Microsoft 365, Azure and Dynamics 365 consulting",
-    "ai": "AI consulting, AI implementation, AI policy and AI governance",
+    "ai": "AI strategy, AI policy and AI governance",
+    "ai-automation": "AI automation, AI agents and workflow automation",
     "virtualization": "VMware and Hyper-V virtualization",
     "backup-dr": "Backup and disaster recovery",
     "training": "Cybersecurity awareness training",
@@ -113,7 +114,7 @@ def organization(service_list):
         "description": (
             "Out of Box Experience Inc. (OOBE) is a Canadian IT, cloud, AI and unified communications company "
             "based in Toronto, Ontario, serving clients across Canada and the United States. OOBE provides IT and "
-            "cloud consulting, Microsoft 365 and Azure, AI consulting, implementation and governance, virtualization, "
+            "cloud consulting, Microsoft 365 and Azure, AI strategy and governance, AI automation and agents, virtualization, "
             "backup and disaster recovery, cyber awareness training, and Cloud IP Phone business VoIP."
         ),
         "telephone": "+1-647-825-2552",
@@ -134,7 +135,9 @@ def organization(service_list):
         "knowsAbout": [
             "IT consulting", "Managed IT services", "Cloud consulting", "Cloud migration", "Microsoft 365",
             "Microsoft Azure", "Dynamics 365", "Exchange Online", "Microsoft Copilot", "AI consulting",
-            "AI implementation", "AI policy", "AI governance", "VMware", "Hyper-V", "Backup and disaster recovery",
+            "AI implementation", "AI policy", "AI governance", "AI automation", "AI agents",
+            "Workflow automation", "Customer support automation", "Power Automate", "Copilot Studio", "ChatGPT", "Claude",
+            "Gemini", "Data warehousing", "AI receptionist", "VMware", "Hyper-V", "Backup and disaster recovery",
             "Cybersecurity awareness training", "Unified communications", "UCaaS", "VoIP", "Cloud PBX",
             "SIP trunking", "Microsoft Teams Direct Routing",
         ],
