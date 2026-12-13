@@ -28,6 +28,10 @@ if [ -n "$HANDLER" ]; then
   printf '\n%s\n' "$HANDLER" >> "$DEST/.htaccess"
 fi
 
-find "$DEST" -type d -exec chmod 755 {} +
-find "$DEST" -type f -exec chmod 644 {} +
-echo "Deployed oobe.ca to $DEST"
+# permissions only on what this script copied, never on cPanel's own folders (cgi-bin, AutoSSL)
+chmod 755 "$DEST/api" "$DEST/images" "$DEST/.well-known" 2>/dev/null || true
+( cd "$SRC" && for f in ./*.html styles.css site.js robots.txt sitemap.xml llms.txt site.webmanifest \
+    favicon.ico favicon.svg apple-touch-icon.png logo.svg .htaccess api/contact.php .well-known/security.txt images/*; do
+    chmod 644 "$DEST/$f" 2>/dev/null || true
+  done )
+echo "Deployed oobe.ca to $DEST at $(date -u '+%Y-%m-%d %H:%M UTC') from commit $(git -C "$SRC" rev-parse --short HEAD 2>/dev/null || echo unknown)"
