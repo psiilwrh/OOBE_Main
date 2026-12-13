@@ -8,6 +8,18 @@ set -euo pipefail
 SRC="$(cd "$(dirname "$0")/.." && pwd)"
 DEST="${1:?usage: deploy-cpanel.sh <public_html folder>}"
 
+# Safety: never write over another website. The target must be empty, or already hold oobe.ca.
+if [ -e "$DEST/wp-config.php" ] || [ -d "$DEST/wp-content" ]; then
+  echo "REFUSED: $DEST holds a WordPress site, not oobe.ca. Check the document root of oobe.ca in cPanel > Domains." >&2
+  exit 1
+fi
+for idx in "$DEST/index.php" "$DEST/index.html" "$DEST/index.htm"; do
+  if [ -f "$idx" ] && ! grep -q "Out of Box Experience" "$idx"; then
+    echo "REFUSED: $idx belongs to another website. Check the document root of oobe.ca in cPanel > Domains." >&2
+    exit 1
+  fi
+done
+
 mkdir -p "$DEST/api" "$DEST/images" "$DEST/.well-known"
 
 # keep the "php -- BEGIN cPanel-generated handler" block that MultiPHP Manager writes
