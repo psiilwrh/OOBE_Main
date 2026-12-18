@@ -541,6 +541,8 @@ canvas.tilefield { display: block; width: 100%; aspect-ratio: 1 / 1; border-radi
   .flow .down { margin-left: 12px; }
   .docstack { padding-left: 8px; }
 }
+.em a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
 /* ===== TABLET (iPad portrait and small laptops in one column) ===== */
 @media (min-width: 641px) and (max-width: 1020px) {
   .hero-grid { padding-block: 56px 56px; gap: 44px; }

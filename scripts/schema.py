@@ -118,7 +118,6 @@ def organization(service_list):
             "backup and disaster recovery, cyber awareness training, and Cloud IP Phone business VoIP."
         ),
         "telephone": "+1-647-825-2552",
-        "email": "info@oobe.ca",
         "address": {"@type": "PostalAddress", "addressLocality": "Toronto", "addressRegion": "ON", "addressCountry": "CA"},
         "areaServed": AREA,
         "openingHoursSpecification": [HOURS],
@@ -126,7 +125,7 @@ def organization(service_list):
             "@type": "ContactPoint",
             "contactType": "sales",
             "telephone": "+1-647-825-2552",
-            "email": "info@oobe.ca",
+            "url": SITE + "/contact",
             "areaServed": ["CA", "US"],
             "availableLanguage": ["English"],
             "hoursAvailable": HOURS,

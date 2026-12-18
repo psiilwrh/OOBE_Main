@@ -338,10 +338,22 @@
     document.querySelectorAll('.svc-entry').forEach(function (s) { io.observe(s); });
   }
 
+  /* ---------- email address ----------
+     The address is not written anywhere in the HTML, so address-harvesting bots that read
+     the page source do not find it. Browsers assemble it here and make it a mail link. */
+  var EMAIL = ['info', 'oobe.ca'].join('@');
+  document.querySelectorAll('.em[data-u][data-d]').forEach(function (el) {
+    var addr = el.getAttribute('data-u') + '@' + el.getAttribute('data-d');
+    var a = document.createElement('a');
+    a.href = 'mailto:' + addr; a.textContent = addr;
+    el.textContent = ''; el.appendChild(a);
+  });
+
   /* ---------- copy buttons ---------- */
   document.querySelectorAll('.copy-btn').forEach(function (b) {
     b.addEventListener('click', function () {
-      var text = b.getAttribute('data-copy');
+      var src = b.parentElement.querySelector('.v');
+      var text = b.getAttribute('data-copy') || (src ? src.textContent.trim() : '');
       var done = function () { var o = b.textContent; b.textContent = 'copied'; setTimeout(function () { b.textContent = o; }, 1400); };
       var fallback = function () {
         var el = b.parentElement.querySelector('.v');
@@ -377,7 +389,7 @@
     e.preventDefault();
     var note = form.querySelector('.form-note');
     var btn = form.querySelector('button[type="submit"]');
-    var to = form.getAttribute('data-mailto') || 'info@oobe.ca';
+    var to = form.getAttribute('data-mailto') || EMAIL;
     var v = function (n) { var el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ''; };
     var picks = Array.prototype.map.call(form.querySelectorAll('input[name="interest"]:checked'), function (i) { return i.value; });
 

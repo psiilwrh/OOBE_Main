@@ -30,7 +30,7 @@ Contact centre, SIP trunking, numbers and analytics are quoted to usage. Include
 
 ## Contact
 - Phone: +1 (647) 825-2552
-- Email: info@oobe.ca
+- Email: info [at] oobe.ca (or use the contact form at https://www.oobe.ca/contact)
 - Location: Toronto, Ontario, Canada
 - Areas served: mainly North America (Canada and the United States); projects worldwide, remote or on site
 - Business hours: Monday to Friday, 9:00 am to 5:00 pm Eastern Time
@@ -67,7 +67,7 @@ Yes. We assess readiness, identify the best use cases, deploy tools such as Micr
 Yes. We plan and carry out migrations to Microsoft 365 and Azure, including Exchange Online and hybrid deployments, and design multi-cloud and hybrid architectures.
 
 **How do we get started?**
-Call +1 (647) 825-2552, email info@oobe.ca or send a message through the contact page. We will set up a free consultation to understand your goals and recommend next steps.
+Call +1 (647) 825-2552, email info [at] oobe.ca or send a message through the contact page. We will set up a free consultation to understand your goals and recommend next steps.
 
 ### Services
 
