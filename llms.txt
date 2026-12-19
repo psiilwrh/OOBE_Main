@@ -3,16 +3,16 @@
 > Out of Box Experience Inc. (OOBE, oobe.ca) is a Canadian IT, cloud, AI and unified communications company based in Toronto, serving clients mainly across North America (Canada and the United States) and on projects worldwide. Consulting, implementation and ongoing support from one senior team.
 
 ## Services
+- Forward deployed engineering: an OOBE engineer embedded in the client's team, on site in the Toronto area or remote across North America, for as long as the project needs. Builds automations and AI agents on the client's real systems (Microsoft 365, ChatGPT, Claude, Gemini), runs weekly working sessions, and hands over with documentation and staff training
+- AI strategy and governance: readiness and roadmap, Microsoft Copilot and AI tool rollout, AI policy definition, governance and risk controls, staff training
+- AI automation and agents: customer support and auto-responses, inventory and order checks, scheduling, lead follow-up and quotes, document and inbox processing, data warehousing and reporting, HR onboarding, AI receptionist and call summaries on Cloud IP Phone. Built on Microsoft Copilot and Power Automate, ChatGPT, Claude or Gemini, with human approval for important steps
+- End-user training and cyber awareness: phishing and social engineering, security hygiene, policy and culture
+- Unified communications: Cloud IP Phone (cloud VoIP, hosted PBX), Microsoft Teams Direct Routing, SMS and fax in Teams, AI contact centre, SIP trunking, number porting
 - IT consulting: systems design and architecture, deployment and integration, troubleshooting and root-cause analysis, documentation
 - Cloud consulting: IaaS, PaaS and SaaS design, migration planning and execution, optimization and governance, multi-cloud and hybrid
 - Microsoft solutions: Microsoft 365, Azure, Dynamics 365, Exchange Online and hybrid, security hardening, licensing and governance
-- AI strategy and governance: readiness and roadmap, Microsoft Copilot and AI tool rollout, AI policy definition, governance and risk controls, staff training
-- AI automation and agents: customer support and auto-responses, inventory and order checks, scheduling, lead follow-up and quotes, document and inbox processing, data warehousing and reporting, HR onboarding, AI receptionist and call summaries on Cloud IP Phone. Built on Microsoft Copilot and Power Automate, ChatGPT, Claude or Gemini, with human approval for important steps
-- Forward deployed engineering: an OOBE engineer embedded in the client's team, on site in the Toronto area or remote across North America, for as long as the project needs. Builds automations and AI agents on the client's real systems (Microsoft 365, ChatGPT, Claude, Gemini), runs weekly working sessions, and hands over with documentation and staff training
-- Virtualization and hypervisors: VMware and Hyper-V design, migration, optimization and monitoring
 - Backup and disaster recovery: on-prem and cloud backup, Microsoft 365 data protection, DR planning, drill testing
-- End-user training and cyber awareness: phishing and social engineering, security hygiene, policy and culture
-- Unified communications: Cloud IP Phone (cloud VoIP, hosted PBX), Microsoft Teams Direct Routing, SMS and fax in Teams, AI contact centre, SIP trunking, number porting
+- Virtualization and hypervisors: VMware and Hyper-V design, migration, optimization and monitoring
 
 ## Solutions (by business type)
 Automation and AI for businesses that sell through a cloud-connected POS or sales terminal, with no new hardware. Page: https://www.oobe.ca/solutions
