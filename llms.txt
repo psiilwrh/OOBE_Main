@@ -8,6 +8,7 @@
 - Microsoft solutions: Microsoft 365, Azure, Dynamics 365, Exchange Online and hybrid, security hardening, licensing and governance
 - AI strategy and governance: readiness and roadmap, Microsoft Copilot and AI tool rollout, AI policy definition, governance and risk controls, staff training
 - AI automation and agents: customer support and auto-responses, inventory and order checks, scheduling, lead follow-up and quotes, document and inbox processing, data warehousing and reporting, HR onboarding, AI receptionist and call summaries on Cloud IP Phone. Built on Microsoft Copilot and Power Automate, ChatGPT, Claude or Gemini, with human approval for important steps
+- Forward deployed engineering: an OOBE engineer embedded in the client's team, on site in the Toronto area or remote across North America, for as long as the project needs. Builds automations and AI agents on the client's real systems (Microsoft 365, ChatGPT, Claude, Gemini), runs weekly working sessions, and hands over with documentation and staff training
 - Virtualization and hypervisors: VMware and Hyper-V design, migration, optimization and monitoring
 - Backup and disaster recovery: on-prem and cloud backup, Microsoft 365 data protection, DR planning, drill testing
 - End-user training and cyber awareness: phishing and social engineering, security hygiene, policy and culture
@@ -72,7 +73,7 @@ Call +1 (647) 825-2552, email info [at] oobe.ca or send a message through the co
 ### Services
 
 **Do you offer AI consulting, implementation and governance?**
-Yes. We provide AI strategy (readiness assessments, use cases and roadmaps), implement AI securely, including Microsoft Copilot, agents and automations integrated with your systems, write AI policies, and set up governance with risk controls, monitoring and compliance.
+Yes. We provide AI strategy (readiness assessments, use cases and roadmaps), implement AI securely, including Microsoft Copilot, agents and automations integrated with your systems, write AI policies, and set up governance with risk controls, monitoring and compliance. For bigger projects, a forward deployed engineer can work inside your team.
 
 **Do you build AI automations and agents?**
 Yes. We design, build and support automations for customer support, auto-responses, inventory checks, scheduling, lead follow-up, documents, data warehousing and reporting, HR onboarding and phone calls, with a person approving the important steps.
@@ -88,6 +89,18 @@ No. If you already use it, we build on what you pay for. If not, we work with th
 
 **What does a first AI automation project look like?**
 It starts with a free consultation to find the best candidate, then one pilot automation on your real work. If it saves time, we expand from there.
+
+**What is forward deployed engineering?**
+An engineer from OOBE works inside your team, on site or remotely, to build AI and automation into your daily work. You get working systems and trained staff, not just a report.
+
+**How is forward deployed engineering different from IT consulting?**
+Consultants advise and hand over a plan. A forward deployed engineer builds with your team on your real systems and stays until it works and your staff can run it.
+
+**Can your forward deployed engineer work on site?**
+Yes. We work on site in the Toronto area and remotely anywhere in North America, and most engagements mix both.
+
+**How long does a forward deployed engineering engagement last?**
+As long as your project needs. We scope it with you in a free consultation, from a few weeks to an ongoing arrangement.
 
 **Can you write an AI policy for our company?**
 Yes. We define acceptable use, data handling and privacy rules, approved tools and Responsible AI principles, then help you roll them out and keep them current.
@@ -162,7 +175,7 @@ Cloud PBX is per user on monthly or annual terms, with Bronze, Silver and Gold A
 Yes. Out of Box Experience Inc. (OOBE) is a Canadian company based in Toronto, Ontario.
 
 **What does OOBE specialize in?**
-IT and cloud consulting, Microsoft 365 and Azure, AI consulting, implementation and governance, virtualization, backup and disaster recovery, cyber awareness training, and unified communications through Cloud IP Phone.
+IT and cloud consulting, Microsoft 365 and Azure, AI strategy, automation and forward deployed engineering, virtualization, backup and disaster recovery, cyber awareness training, and unified communications through Cloud IP Phone.
 
 **Do you work remotely or on site?**
 Both. Most work is delivered remotely, and we visit on site when a project needs it, in the Greater Toronto Area and elsewhere by arrangement.
