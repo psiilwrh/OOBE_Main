@@ -53,7 +53,7 @@ Contact centre, SIP trunking, numbers and analytics are quoted to usage. Include
 ### General
 
 **What does Out of Box Experience Inc. (OOBE) do?**
-OOBE is a Canadian IT, cloud and unified communications company based in Toronto. We provide consulting, implementation and ongoing support for IT systems, cloud, Microsoft 365 and Azure, AI deployment and governance, virtualization, backup and disaster recovery, cyber awareness training, and Cloud IP Phone business phone systems.
+OOBE is a Canadian IT, cloud and unified communications company based in Toronto. We provide consulting, implementation and ongoing support for IT systems, cloud, Microsoft 365 and Azure, AI strategy, governance, automation and forward deployed engineering, virtualization, backup and disaster recovery, cyber awareness training, and Cloud IP Phone business phone systems.
 
 **Who does OOBE work with?**
 Businesses and organizations that want secure, scalable and reliable technology, from small offices to larger teams, whether they need a one-time project or a long-term IT partner.
