@@ -514,6 +514,17 @@ canvas.tilefield { display: block; width: 100%; aspect-ratio: 1 / 1; border-radi
 .svc-list button[aria-selected="true"] .glyph { transform: rotate(90deg); }
 .pane-copy .glyph { width: 48px; height: 48px; margin-bottom: 18px; }
 
+/* client names: one tile each, the last cell invites the next client */
+.clients { list-style: none; margin: 0; padding: 1px 0 0 1px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.clients li { min-width: 0; min-height: 132px; margin: -1px 0 0 -1px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; background: var(--panel); border: 1px solid var(--panel-line); }
+.clients svg { width: 24px; height: 24px; flex: none; }
+.clients .nm { font-family: var(--font-display); font-weight: 500; font-size: 19px; line-height: 1.2; letter-spacing: -0.015em; overflow-wrap: break-word; }
+.clients small { display: block; margin-top: 6px; font-family: var(--font-mono); font-weight: 400; font-size: 11px; letter-spacing: .08em; color: var(--muted); }
+.clients .next { padding: 0; background: var(--navy); border-color: var(--navy); }
+.clients .next a { flex: 1; padding: 22px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; color: var(--on-navy); text-decoration: none; }
+.clients .next .arr { color: var(--orange); font-size: 20px; line-height: 1.2; transition: transform .2s; }
+.clients .next a:hover .arr { transform: translateX(4px); }
+
 /* ===== RESPONSIVE ===== */
 @media (max-width: 1020px) {
   .hero-grid, .explorer, .split, .faq-cta, .page-hero .inner, .contact-grid, .svc-entry { grid-template-columns: minmax(0, 1fr); }
@@ -526,6 +537,7 @@ canvas.tilefield { display: block; width: 100%; aspect-ratio: 1 / 1; border-radi
   .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .process { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
   .cols3, .plans, .sec-grid { grid-template-columns: minmax(0, 1fr); }
+  .clients { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .plan { border-left: 0; border-top: 1px solid var(--line); }
   .plan:first-child { border-top: 0; }
   .split.reverse > :first-child { order: 2; }
@@ -535,6 +547,10 @@ canvas.tilefield { display: block; width: 100%; aspect-ratio: 1 / 1; border-radi
   .hero-proof { grid-template-columns: repeat(2, auto); gap: 24px 40px; }
   .pillars, .principles, .f2, .process { grid-template-columns: minmax(0, 1fr); }
   .foot-grid { grid-template-columns: minmax(0, 1fr); }
+  .clients { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .clients li { min-height: 116px; padding: 16px; gap: 16px; }
+  .clients .next a { padding: 16px; }
+  .clients .nm { font-size: 16px; }
   .vm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lead-card { grid-template-columns: minmax(0, 1fr); }
   .c-line { grid-template-columns: minmax(0, 1fr) auto; }
