@@ -514,6 +514,27 @@ canvas.tilefield { display: block; width: 100%; aspect-ratio: 1 / 1; border-radi
 .svc-list button[aria-selected="true"] .glyph { transform: rotate(90deg); }
 .pane-copy .glyph { width: 48px; height: 48px; margin-bottom: 18px; }
 
+/* client logos, white tiles in both themes so every logo keeps its own colours; a name stands in until a logo is added */
+.clients { list-style: none; margin: 0; padding: 1px 0 0 1px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.clients li { min-width: 0; min-height: 148px; margin: -1px 0 0 -1px; display: flex; background: #fff; border: 1px solid #E2E4E6; }
+.clients li > * { flex: 1; min-width: 0; padding: 20px; display: flex; align-items: center; justify-content: center; text-align: center; }
+.clients img { max-width: 100%; height: auto; transition: transform .2s; }
+.clients a:hover img { transform: scale(1.04); }
+.clients .nm { font-family: var(--font-display); font-weight: 500; font-size: 19px; line-height: 1.2; letter-spacing: -0.015em; color: #14191F; }
+.clients a { text-decoration: none; }
+.clients a:hover .nm { color: #0072B5; }
+.clients .both a { flex-direction: column; gap: 10px; }
+.clients .both .nm { font-size: 15px; }
+/* the last cell stretches to fill whatever is left of its row */
+.clients .next:nth-child(4n+1) { grid-column: span 4; }
+.clients .next:nth-child(4n+2) { grid-column: span 3; }
+.clients .next:nth-child(4n+3) { grid-column: span 2; }
+.clients .next { min-height: 88px; background: var(--navy); border-color: var(--navy); }
+.clients .next a { gap: 10px; text-decoration: none; }
+.clients .next .nm, .clients .next a:hover .nm { color: var(--on-navy); }
+.clients .next .arr { color: var(--orange); font-size: 20px; line-height: 1.2; transition: transform .2s; }
+.clients .next a:hover .arr { transform: translateX(4px); }
+
 /* ===== RESPONSIVE ===== */
 @media (max-width: 1020px) {
   .hero-grid, .explorer, .split, .faq-cta, .page-hero .inner, .contact-grid, .svc-entry { grid-template-columns: minmax(0, 1fr); }
@@ -526,6 +547,10 @@ canvas.tilefield { display: block; width: 100%; aspect-ratio: 1 / 1; border-radi
   .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .process { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
   .cols3, .plans, .sec-grid { grid-template-columns: minmax(0, 1fr); }
+  .clients { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .clients .next:nth-child(n) { grid-column: auto; }
+  .clients .next:nth-child(3n+1) { grid-column: span 3; }
+  .clients .next:nth-child(3n+2) { grid-column: span 2; }
   .plan { border-left: 0; border-top: 1px solid var(--line); }
   .plan:first-child { border-top: 0; }
   .split.reverse > :first-child { order: 2; }
@@ -535,6 +560,12 @@ canvas.tilefield { display: block; width: 100%; aspect-ratio: 1 / 1; border-radi
   .hero-proof { grid-template-columns: repeat(2, auto); gap: 24px 40px; }
   .pillars, .principles, .f2, .process { grid-template-columns: minmax(0, 1fr); }
   .foot-grid { grid-template-columns: minmax(0, 1fr); }
+  .clients { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .clients .next:nth-child(n) { grid-column: auto; }
+  .clients .next:nth-child(2n+1) { grid-column: span 2; }
+  .clients li { min-height: 124px; }
+  .clients li > * { padding: 14px; }
+  .clients .nm { font-size: 16px; }
   .vm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lead-card { grid-template-columns: minmax(0, 1fr); }
   .c-line { grid-template-columns: minmax(0, 1fr) auto; }

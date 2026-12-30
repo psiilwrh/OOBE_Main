@@ -29,6 +29,25 @@ Cloud VoIP business phone system hosted in Canada with active-active failover, m
 - Gold AI (AI built in): everything in Silver, AI voicemail transcripts and summaries, voicemail transcripts via WhatsApp, SMS and fax, auto attendant (IVR), premium analytics
 Contact centre, SIP trunking, numbers and analytics are quoted to usage. Includes number porting, deployment, migration and 24/7 management.
 
+## Clients
+Some of the businesses OOBE works with:
+- ProPlus Plumbing: https://www.proplusplumbing.com/
+- PMERA: https://www.pmera.com/
+- BoldBrew Coffee House: https://boldbrewcoffeehouse.com/
+- Star Tire and Service
+- Advanced Accounting and Tax Solutions: https://www.taxatoz.com/
+- Lindo Canada: https://lindocanada.ca/
+- Boof Food: https://booffood.ca/
+- Vita Unika Physiotherapy: https://vitaunikaphysiotherapy.ca/
+- MBD Accounting
+- FirstClass Dry Cleaner: https://firstclassclothier.com/
+- Art of Skin Atelier: https://artofskinatelier.com/
+- Plus Contractors: https://pluscontractor.ca/
+- HardRock RFID Seals: https://hardrockseals.com/
+- Place Nouveau II (MTCC 823): https://mtcc823.ca/
+- Northtown Way Pharmacy
+- Times Property Management: https://www.timesproperty.ca/
+
 ## Contact
 - Phone: +1 (647) 825-2552
 - Email: info [at] oobe.ca (or use the contact form at https://www.oobe.ca/contact)
