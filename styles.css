@@ -514,14 +514,16 @@ canvas.tilefield { display: block; width: 100%; aspect-ratio: 1 / 1; border-radi
 .svc-list button[aria-selected="true"] .glyph { transform: rotate(90deg); }
 .pane-copy .glyph { width: 48px; height: 48px; margin-bottom: 18px; }
 
-/* client names: one tile each, the last cell invites the next client */
+/* client logos, white tiles in both themes so every logo keeps its own colours; a name stands in until a logo is added */
 .clients { list-style: none; margin: 0; padding: 1px 0 0 1px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.clients li { min-width: 0; min-height: 132px; margin: -1px 0 0 -1px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; background: var(--panel); border: 1px solid var(--panel-line); }
-.clients svg { width: 24px; height: 24px; flex: none; }
-.clients .nm { font-family: var(--font-display); font-weight: 500; font-size: 19px; line-height: 1.2; letter-spacing: -0.015em; overflow-wrap: break-word; }
-.clients small { display: block; margin-top: 6px; font-family: var(--font-mono); font-weight: 400; font-size: 11px; letter-spacing: .08em; color: var(--muted); }
-.clients .next { padding: 0; background: var(--navy); border-color: var(--navy); }
-.clients .next a { flex: 1; padding: 22px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; color: var(--on-navy); text-decoration: none; }
+.clients li { min-width: 0; min-height: 148px; margin: -1px 0 0 -1px; display: flex; background: #fff; border: 1px solid #E2E4E6; }
+.clients li > * { flex: 1; min-width: 0; padding: 20px; display: flex; align-items: center; justify-content: center; text-align: center; }
+.clients img { max-width: 100%; height: auto; transition: transform .2s; }
+.clients a:hover img { transform: scale(1.04); }
+.clients .nm { font-family: var(--font-display); font-weight: 500; font-size: 19px; line-height: 1.2; letter-spacing: -0.015em; color: #14191F; }
+.clients .next { background: var(--navy); border-color: var(--navy); }
+.clients .next a { gap: 10px; text-decoration: none; }
+.clients .next .nm { color: var(--on-navy); }
 .clients .next .arr { color: var(--orange); font-size: 20px; line-height: 1.2; transition: transform .2s; }
 .clients .next a:hover .arr { transform: translateX(4px); }
 
@@ -548,8 +550,8 @@ canvas.tilefield { display: block; width: 100%; aspect-ratio: 1 / 1; border-radi
   .pillars, .principles, .f2, .process { grid-template-columns: minmax(0, 1fr); }
   .foot-grid { grid-template-columns: minmax(0, 1fr); }
   .clients { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .clients li { min-height: 116px; padding: 16px; gap: 16px; }
-  .clients .next a { padding: 16px; }
+  .clients li { min-height: 124px; }
+  .clients li > * { padding: 14px; }
   .clients .nm { font-size: 16px; }
   .vm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lead-card { grid-template-columns: minmax(0, 1fr); }

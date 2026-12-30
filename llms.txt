@@ -30,7 +30,18 @@ Cloud VoIP business phone system hosted in Canada with active-active failover, m
 Contact centre, SIP trunking, numbers and analytics are quoted to usage. Includes number porting, deployment, migration and 24/7 management.
 
 ## Clients
-Some of the businesses OOBE works with: ProPlus Plumbing, PMERA, BoldBrew Coffee House, Star Tire and Service, Advanced Accounting and Tax Solutions (taxatoz), Lindo Canada, Boof Food, Vita Unika Physiotherapy, MBD Accounting, FirstClass Dry Cleaner, Art of Skin Atelier
+Some of the businesses OOBE works with:
+- ProPlus Plumbing
+- PMERA: https://www.pmera.com/
+- BoldBrew Coffee House
+- Star Tire and Service
+- Advanced Accounting and Tax Solutions: https://www.taxatoz.com/
+- Lindo Canada: https://lindocanada.ca/
+- Boof Food: https://booffood.ca/
+- Vita Unika Physiotherapy: https://vitaunikaphysiotherapy.ca/
+- MBD Accounting
+- FirstClass Dry Cleaner
+- Art of Skin Atelier: https://artofskinatelier.com/
 
 ## Contact
 - Phone: +1 (647) 825-2552
