@@ -31,22 +31,22 @@ Contact centre, SIP trunking, numbers and analytics are quoted to usage. Include
 
 ## Clients
 Some of the businesses OOBE works with:
-- ProPlus Plumbing: https://www.proplusplumbing.com/
-- PMERA: https://www.pmera.com/
-- BoldBrew Coffee House: https://boldbrewcoffeehouse.com/
-- Star Tire and Service
 - Advanced Accounting and Tax Solutions: https://www.taxatoz.com/
-- Lindo Canada: https://lindocanada.ca/
-- Boof Food: https://booffood.ca/
-- Vita Unika Physiotherapy: https://vitaunikaphysiotherapy.ca/
-- MBD Accounting
-- FirstClass Dry Cleaner: https://firstclassclothier.com/
 - Art of Skin Atelier: https://artofskinatelier.com/
-- Plus Contractors: https://pluscontractor.ca/
+- BoldBrew Coffee House: https://boldbrewcoffeehouse.com/
+- Boof Food: https://booffood.ca/
+- FirstClass Dry Cleaner: https://firstclassclothier.com/
 - HardRock RFID Seals: https://hardrockseals.com/
-- Place Nouveau II (MTCC 823): https://mtcc823.ca/
+- Lindo Canada: https://lindocanada.ca/
+- MBD Accounting
 - Northtown Way Pharmacy
+- Place Nouveau II (MTCC 823): https://mtcc823.ca/
+- Plus Contractors: https://pluscontractor.ca/
+- PMERA: https://www.pmera.com/
+- ProPlus Plumbing: https://www.proplusplumbing.com/
+- Star Tire and Service
 - Times Property Management: https://www.timesproperty.ca/
+- Vita Unika Physiotherapy: https://vitaunikaphysiotherapy.ca/
 
 ## Contact
 - Phone: +1 (647) 825-2552
