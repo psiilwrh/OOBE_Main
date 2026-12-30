@@ -521,9 +521,17 @@ canvas.tilefield { display: block; width: 100%; aspect-ratio: 1 / 1; border-radi
 .clients img { max-width: 100%; height: auto; transition: transform .2s; }
 .clients a:hover img { transform: scale(1.04); }
 .clients .nm { font-family: var(--font-display); font-weight: 500; font-size: 19px; line-height: 1.2; letter-spacing: -0.015em; color: #14191F; }
-.clients .next { background: var(--navy); border-color: var(--navy); }
+.clients a { text-decoration: none; }
+.clients a:hover .nm { color: #0072B5; }
+.clients .both a { flex-direction: column; gap: 10px; }
+.clients .both .nm { font-size: 15px; }
+/* the last cell stretches to fill whatever is left of its row */
+.clients .next:nth-child(4n+1) { grid-column: span 4; }
+.clients .next:nth-child(4n+2) { grid-column: span 3; }
+.clients .next:nth-child(4n+3) { grid-column: span 2; }
+.clients .next { min-height: 88px; background: var(--navy); border-color: var(--navy); }
 .clients .next a { gap: 10px; text-decoration: none; }
-.clients .next .nm { color: var(--on-navy); }
+.clients .next .nm, .clients .next a:hover .nm { color: var(--on-navy); }
 .clients .next .arr { color: var(--orange); font-size: 20px; line-height: 1.2; transition: transform .2s; }
 .clients .next a:hover .arr { transform: translateX(4px); }
 
@@ -540,6 +548,9 @@ canvas.tilefield { display: block; width: 100%; aspect-ratio: 1 / 1; border-radi
   .process { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
   .cols3, .plans, .sec-grid { grid-template-columns: minmax(0, 1fr); }
   .clients { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .clients .next:nth-child(n) { grid-column: auto; }
+  .clients .next:nth-child(3n+1) { grid-column: span 3; }
+  .clients .next:nth-child(3n+2) { grid-column: span 2; }
   .plan { border-left: 0; border-top: 1px solid var(--line); }
   .plan:first-child { border-top: 0; }
   .split.reverse > :first-child { order: 2; }
@@ -550,6 +561,8 @@ canvas.tilefield { display: block; width: 100%; aspect-ratio: 1 / 1; border-radi
   .pillars, .principles, .f2, .process { grid-template-columns: minmax(0, 1fr); }
   .foot-grid { grid-template-columns: minmax(0, 1fr); }
   .clients { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .clients .next:nth-child(n) { grid-column: auto; }
+  .clients .next:nth-child(2n+1) { grid-column: span 2; }
   .clients li { min-height: 124px; }
   .clients li > * { padding: 14px; }
   .clients .nm { font-size: 16px; }
