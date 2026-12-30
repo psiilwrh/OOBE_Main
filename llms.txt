@@ -31,9 +31,9 @@ Contact centre, SIP trunking, numbers and analytics are quoted to usage. Include
 
 ## Clients
 Some of the businesses OOBE works with:
-- ProPlus Plumbing
+- ProPlus Plumbing: https://www.proplusplumbing.com/
 - PMERA: https://www.pmera.com/
-- BoldBrew Coffee House
+- BoldBrew Coffee House: https://boldbrewcoffeehouse.com/
 - Star Tire and Service
 - Advanced Accounting and Tax Solutions: https://www.taxatoz.com/
 - Lindo Canada: https://lindocanada.ca/
